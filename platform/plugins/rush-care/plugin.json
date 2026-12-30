@@ -1,0 +1,11 @@
+{
+    "id": "botble/rush-care",
+    "name": "Rush Care",
+    "namespace": "Botble\\RushCare\\",
+    "provider": "Botble\\RushCare\\Providers\\RushCareServiceProvider",
+    "author": "Rush Care",
+    "url": "https://github.com/deogratioiuskalyango/Rush-Care-Pharmacy",
+    "version": "0.1.0",
+    "description": "Stock and sales for Ugandan drug shops and pharmacies.",
+    "minimum_core_version": "7.4.0"
+}

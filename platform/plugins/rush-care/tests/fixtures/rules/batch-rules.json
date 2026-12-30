@@ -1,0 +1,347 @@
+[
+  {
+    "name": "drug shop, class A",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "A",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "class_not_allowed",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "pharmacy, class A",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "A",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": true
+    }
+  },
+  {
+    "name": "drug shop, class B1",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "B1",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "class_not_allowed",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "pharmacy, class B1",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "B1",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": true
+    }
+  },
+  {
+    "name": "drug shop, class B2",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "B2",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "class_not_allowed",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "pharmacy, class B2",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "B2",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "drug shop, class C",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "C",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "pharmacy, class C",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "C",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "drug shop, class EXEMPT",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "EXEMPT",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "pharmacy, class EXEMPT",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "EXEMPT",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "drug shop, class NON_MEDICINE",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "NON_MEDICINE",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "pharmacy, class NON_MEDICINE",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "NON_MEDICINE",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "drug shop, class UNCLASSIFIED",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "UNCLASSIFIED",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "unclassified",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "pharmacy, class UNCLASSIFIED",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "UNCLASSIFIED",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "expires today is blocked",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "C",
+      "expiry_date": "2027-03-12",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "expired",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "expired yesterday",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "C",
+      "expiry_date": "2027-03-11",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "expired",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "expires tomorrow is allowed",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "C",
+      "expiry_date": "2027-03-13",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": true,
+      "reason": null,
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "recalled beats every other reason",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "B1",
+      "expiry_date": "2020-01-01",
+      "blocked_reason": "recalled",
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "recalled",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "recalled in a pharmacy",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "C",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": "recalled",
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "recalled",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "expired beats class",
+    "input": {
+      "outlet_type": "drug_shop",
+      "drug_class": "A",
+      "expiry_date": "2027-01-01",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "expired",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "other block reason",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "C",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": "quarantine",
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "blocked",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "unknown outlet fails closed",
+    "input": {
+      "outlet_type": "wholesale",
+      "drug_class": "C",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "class_not_allowed",
+      "needs_prescription": false
+    }
+  },
+  {
+    "name": "unknown class fails closed",
+    "input": {
+      "outlet_type": "retail_pharmacy",
+      "drug_class": "Z",
+      "expiry_date": "2028-01-31",
+      "blocked_reason": null,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allowed": false,
+      "reason": "unclassified",
+      "needs_prescription": false
+    }
+  }
+]

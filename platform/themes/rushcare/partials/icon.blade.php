@@ -1,0 +1,37 @@
+@php
+    $paths = [
+        'search' => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+        'cart' => '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/>',
+        'user' => '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+        'pin' => '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+        'rx' => '<path d="M6 21V4h5a4 4 0 0 1 0 8H6"/><path d="m10 12 8 9"/><path d="m18 14-5 6"/>',
+        'truck' => '<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+        'shield' => '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+        'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        'phone' => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+        'chat' => '<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12Z"/>',
+        'home' => '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10"/>',
+        'grid' => '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+        'capsule' => '<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/><path d="M7 8h5v8H7a4 4 0 0 1 0-8Z" fill="currentColor" fill-opacity=".25" stroke="none"/>',
+        'pill' => '<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/>',
+        'heart' => '<path d="M12 20s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.3 4.5 4.5 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/>',
+        'baby' => '<circle cx="12" cy="8" r="4.5"/><path d="M10 8h.01M14 8h.01"/><path d="M10.5 10.2c.8.6 2.2.6 3 0"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/>',
+        'drop' => '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/>',
+        'bottle' => '<path d="M9.5 3h5"/><path d="M12 3v4"/><path d="M8 11a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8Z"/><path d="M10 14h4"/>',
+        'device' => '<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 8h6M12 13v4M10 15h4"/>',
+        'leaf' => '<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/>',
+        'tag' => '<path d="M3 12V4h8l10 10-8 8L3 12Z"/><circle cx="7.5" cy="8" r="1.4"/>',
+        'box' => '<path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+        'check' => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+        'snow' => '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>',
+        'upload' => '<path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+        'chevron-right' => '<path d="m9 5 7 7-7 7"/>',
+        'chevron-left' => '<path d="m15 5-7 7 7 7"/>',
+        'close' => '<path d="M6 6l12 12M18 6 6 18"/>',
+        'menu' => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+        'stethoscope' => '<path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/>',
+        'cash' => '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5h.01M17.5 14.5h.01"/>',
+    ];
+    $size = $size ?? 22;
+@endphp
+<svg class="rc-icon {{ $class ?? '' }}" width="{{ $size }}" height="{{ $size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{!! $paths[$name] ?? '' !!}</svg>

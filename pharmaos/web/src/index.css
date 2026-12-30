@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Tokens from docs/DESIGN.md (shared with Rush Care). Contrast ratios are noted there. */
+@theme {
+  --color-ink: #14211C;
+  --color-ink-muted: #4A5A53;
+  --color-paper: #FFFFFF;
+  --color-surface: #F3F6F4;
+  --color-line: #CBD5D0;
+  --color-brand: #0B6E4F;
+  --color-brand-strong: #08513A;
+  --color-danger: #B42318;
+  --color-danger-bg: #FDECEA;
+  --color-warn-ink: #7A4B00;
+  --color-warn-bg: #FFF3D6;
+  --color-ok-ink: #146C2E;
+  --color-ok-bg: #E8F5EC;
+  --color-info-ink: #1D4E89;
+  --color-info-bg: #E8F0FA;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --radius-card: 10px;
+}
+
+html { color: var(--color-ink); background: var(--color-surface); }
+body { margin: 0; font-family: var(--font-sans); line-height: 1.4; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--color-brand-strong); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

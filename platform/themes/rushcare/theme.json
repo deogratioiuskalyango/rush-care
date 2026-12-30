@@ -1,0 +1,8 @@
+{
+    "name": "Rush Care",
+    "namespace": "Theme\\RushCare\\",
+    "description": "Rush Care online pharmacy storefront: medicines, prescriptions and home delivery",
+    "author": "Rush Care",
+    "version": "1.0.0",
+    "required_plugins": ["ecommerce"]
+}

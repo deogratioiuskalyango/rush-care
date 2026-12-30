@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Rush Care browser tests (dev only, separate from the counter bundle).",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.66.0" }
+}

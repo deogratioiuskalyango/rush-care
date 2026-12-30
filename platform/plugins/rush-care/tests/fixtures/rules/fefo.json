@@ -1,0 +1,238 @@
+[
+  {
+    "name": "nearest expiry first",
+    "input": {
+      "batches": [
+        {
+          "id": "b-late",
+          "expiry_date": "2028-06-30",
+          "on_hand": 100,
+          "blocked_reason": null
+        },
+        {
+          "id": "b-soon",
+          "expiry_date": "2027-05-01",
+          "on_hand": 40,
+          "blocked_reason": null
+        }
+      ],
+      "qty": 10,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allocations": [
+        {
+          "batch_id": "b-soon",
+          "qty": 10
+        }
+      ],
+      "shortfall": 0
+    }
+  },
+  {
+    "name": "splits across batches",
+    "input": {
+      "batches": [
+        {
+          "id": "b-late",
+          "expiry_date": "2028-06-30",
+          "on_hand": 100,
+          "blocked_reason": null
+        },
+        {
+          "id": "b-soon",
+          "expiry_date": "2027-05-01",
+          "on_hand": 40,
+          "blocked_reason": null
+        }
+      ],
+      "qty": 50,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allocations": [
+        {
+          "batch_id": "b-soon",
+          "qty": 40
+        },
+        {
+          "batch_id": "b-late",
+          "qty": 10
+        }
+      ],
+      "shortfall": 0
+    }
+  },
+  {
+    "name": "skips expired, including today",
+    "input": {
+      "batches": [
+        {
+          "id": "b-today",
+          "expiry_date": "2027-03-12",
+          "on_hand": 100,
+          "blocked_reason": null
+        },
+        {
+          "id": "b-old",
+          "expiry_date": "2026-01-01",
+          "on_hand": 100,
+          "blocked_reason": null
+        },
+        {
+          "id": "b-ok",
+          "expiry_date": "2027-12-01",
+          "on_hand": 5,
+          "blocked_reason": null
+        }
+      ],
+      "qty": 3,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allocations": [
+        {
+          "batch_id": "b-ok",
+          "qty": 3
+        }
+      ],
+      "shortfall": 0
+    }
+  },
+  {
+    "name": "skips recalled",
+    "input": {
+      "batches": [
+        {
+          "id": "b-rec",
+          "expiry_date": "2027-04-01",
+          "on_hand": 100,
+          "blocked_reason": "recalled"
+        },
+        {
+          "id": "b-ok",
+          "expiry_date": "2027-12-01",
+          "on_hand": 100,
+          "blocked_reason": null
+        }
+      ],
+      "qty": 3,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allocations": [
+        {
+          "batch_id": "b-ok",
+          "qty": 3
+        }
+      ],
+      "shortfall": 0
+    }
+  },
+  {
+    "name": "skips zero and negative stock",
+    "input": {
+      "batches": [
+        {
+          "id": "b-zero",
+          "expiry_date": "2027-04-01",
+          "on_hand": 0,
+          "blocked_reason": null
+        },
+        {
+          "id": "b-neg",
+          "expiry_date": "2027-04-02",
+          "on_hand": -5,
+          "blocked_reason": null
+        },
+        {
+          "id": "b-ok",
+          "expiry_date": "2027-12-01",
+          "on_hand": 2,
+          "blocked_reason": null
+        }
+      ],
+      "qty": 2,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allocations": [
+        {
+          "batch_id": "b-ok",
+          "qty": 2
+        }
+      ],
+      "shortfall": 0
+    }
+  },
+  {
+    "name": "shortfall when not enough",
+    "input": {
+      "batches": [
+        {
+          "id": "b-ok",
+          "expiry_date": "2027-12-01",
+          "on_hand": 2,
+          "blocked_reason": null
+        }
+      ],
+      "qty": 5,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allocations": [
+        {
+          "batch_id": "b-ok",
+          "qty": 2
+        }
+      ],
+      "shortfall": 3
+    }
+  },
+  {
+    "name": "no batches at all",
+    "input": {
+      "batches": [],
+      "qty": 4,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allocations": [],
+      "shortfall": 4
+    }
+  },
+  {
+    "name": "same expiry breaks tie by id",
+    "input": {
+      "batches": [
+        {
+          "id": "b-2",
+          "expiry_date": "2027-12-01",
+          "on_hand": 5,
+          "blocked_reason": null
+        },
+        {
+          "id": "b-1",
+          "expiry_date": "2027-12-01",
+          "on_hand": 5,
+          "blocked_reason": null
+        }
+      ],
+      "qty": 6,
+      "today": "2027-03-12"
+    },
+    "expected": {
+      "allocations": [
+        {
+          "batch_id": "b-1",
+          "qty": 5
+        },
+        {
+          "batch_id": "b-2",
+          "qty": 1
+        }
+      ],
+      "shortfall": 0
+    }
+  }
+]

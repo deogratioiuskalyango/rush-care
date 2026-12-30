@@ -1,0 +1,17 @@
+/* Rush Care design tokens. Source of truth: docs/DESIGN.md (contrast ratios listed there). */
+:root {
+  --rc-ink: #0E1A33; --rc-ink-muted: #4A5675; --rc-paper: #FFFFFF; --rc-surface: #F3F6FB;
+  --rc-line: #D3DBE8; --rc-line-strong: #7A88A3;
+  --rc-brand: #1B4FD8; --rc-brand-strong: #1D3687; --rc-brand-tint: #EAF0FD; --rc-focus: #1D3687;
+  --rc-rail: #0F1E45; --rc-rail-ink: #C9D4EE; --rc-rail-hover: #1A2C5E;
+  --rc-danger: #B42318; --rc-danger-bg: #FDECEA; --rc-warn-ink: #7A4B00; --rc-warn-bg: #FFF3D6;
+  --rc-ok-ink: #146C2E; --rc-ok-bg: #E8F5EC; --rc-info-ink: #5B3196; --rc-info-bg: #F2ECFB;
+  --rc-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --rc-text-xs: 13px; --rc-text-sm: 15px; --rc-text-md: 17px; --rc-text-lg: 20px; --rc-text-xl: 28px; --rc-text-2xl: 40px;
+  --rc-space-1: 4px; --rc-space-2: 8px; --rc-space-3: 12px; --rc-space-4: 16px; --rc-space-5: 24px; --rc-space-6: 32px;
+  --rc-radius: 12px; --rc-radius-sm: 8px; --rc-tap: 48px;
+  --rc-shadow: 0 1px 2px rgb(14 26 51 / .06), 0 4px 12px rgb(14 26 51 / .06);
+  --rc-tabs-h: 64px; --rc-rail-w: 248px;
+  --rc-ease-out: cubic-bezier(.2, .8, .2, 1); --rc-dur: 180ms;
+}
+@media (prefers-reduced-motion: reduce) { :root { --rc-dur: 0ms; } }

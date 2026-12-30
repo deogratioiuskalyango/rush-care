@@ -1,0 +1,6 @@
+{
+    "name": "botble/rush-care",
+    "description": "Rush Care: stock and sales for Ugandan drug shops and pharmacies",
+    "type": "package",
+    "require": {}
+}

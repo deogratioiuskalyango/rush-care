@@ -1,0 +1,93 @@
+{
+  "_comment": "Contract between Rush Care (sender) and PharmaOS POST /api/v1/demand/observations. Weekly aggregates per shop, never patient data. Fixture values are made up.",
+  "observations": [
+    {
+      "id": "01a229f1-2800-7291-98cd-c310411e7ec2",
+      "external_code": "RC-TEST-0001",
+      "external_name": "Test product A (fixture)",
+      "period_start": "2026-11-02",
+      "period_end": "2026-11-08",
+      "qty_sold": 400,
+      "qty_on_hand": 60,
+      "stockout_days": 0,
+      "uom": "tablet",
+      "price_minor": 500,
+      "currency": "UGX"
+    },
+    {
+      "id": "01a229f1-2864-7378-a661-c935187c07e4",
+      "external_code": "RC-TEST-0002",
+      "external_name": "Test product B (fixture)",
+      "period_start": "2026-11-02",
+      "period_end": "2026-11-08",
+      "qty_sold": 30,
+      "uom": "bottle"
+    },
+    {
+      "id": "01a229f1-2801-7563-ae9b-c3c400b27244",
+      "external_code": "RC-TEST-0001",
+      "external_name": "Test product A (fixture)",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "qty_sold": 410,
+      "qty_on_hand": 60,
+      "stockout_days": 0,
+      "uom": "tablet",
+      "price_minor": 500,
+      "currency": "UGX"
+    },
+    {
+      "id": "01a229f1-2865-78cd-ba97-f11ae6510705",
+      "external_code": "RC-TEST-0002",
+      "external_name": "Test product B (fixture)",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "qty_sold": 30,
+      "uom": "bottle"
+    },
+    {
+      "id": "01a229f1-2802-76a6-8a02-f0e161af37f8",
+      "external_code": "RC-TEST-0001",
+      "external_name": "Test product A (fixture)",
+      "period_start": "2026-11-16",
+      "period_end": "2026-11-22",
+      "qty_sold": 420,
+      "qty_on_hand": 60,
+      "stockout_days": 0,
+      "uom": "tablet",
+      "price_minor": 500,
+      "currency": "UGX"
+    },
+    {
+      "id": "01a229f1-2866-7cb9-8787-38c370f07e8d",
+      "external_code": "RC-TEST-0002",
+      "external_name": "Test product B (fixture)",
+      "period_start": "2026-11-16",
+      "period_end": "2026-11-22",
+      "qty_sold": 30,
+      "uom": "bottle"
+    },
+    {
+      "id": "01a229f1-2803-7b58-bbad-38c275f34aed",
+      "external_code": "RC-TEST-0001",
+      "external_name": "Test product A (fixture)",
+      "period_start": "2026-11-23",
+      "period_end": "2026-11-29",
+      "qty_sold": 430,
+      "qty_on_hand": 60,
+      "stockout_days": 0,
+      "uom": "tablet",
+      "price_minor": 500,
+      "currency": "UGX"
+    },
+    {
+      "id": "01a229f1-2867-756a-96ea-8eeca4192fa1",
+      "external_code": "RC-TEST-0002",
+      "external_name": "Test product B (fixture)",
+      "period_start": "2026-11-23",
+      "period_end": "2026-11-29",
+      "qty_sold": 30,
+      "uom": "bottle"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "hash": [
+    { "name": "known PBKDF2 output", "input": { "pin": "4821", "salt": "00112233445566778899aabbccddeeff", "iterations": 1000 }, "expected": "5619120ab4097633a12f0cebc2817c743ed11fc69594f073b2ad47239f59c827" }
+  ],
+  "weak": [
+    { "name": "good pin", "input": "4821", "expected": null },
+    { "name": "six digits", "input": "305917", "expected": null },
+    { "name": "too short", "input": "482", "expected": "format" },
+    { "name": "letters", "input": "48a1", "expected": "format" },
+    { "name": "same digit", "input": "0000", "expected": "too_simple" },
+    { "name": "run up", "input": "1234", "expected": "too_simple" },
+    { "name": "run down", "input": "987654", "expected": "too_simple" },
+    { "name": "steps of two are fine", "input": "2468", "expected": null }
+  ],
+  "lockout": [
+    { "name": "wrong pins lock on the fifth try for 5 minutes",
+      "input": { "start": { "failures": 0, "locked_until": null }, "tries": [false, false, false, false, false], "now": 1000 },
+      "expected": { "state": { "failures": 0, "locked_until": 301000 }, "locked_ms": 300000 } },
+    { "name": "a right pin clears the count",
+      "input": { "start": { "failures": 0, "locked_until": null }, "tries": [false, false, false, true, false], "now": 1000 },
+      "expected": { "state": { "failures": 1, "locked_until": null }, "locked_ms": 0 } },
+    { "name": "four wrong pins do not lock",
+      "input": { "start": { "failures": 0, "locked_until": null }, "tries": [false, false, false, false], "now": 1000 },
+      "expected": { "state": { "failures": 4, "locked_until": null }, "locked_ms": 0 } }
+  ]
+}

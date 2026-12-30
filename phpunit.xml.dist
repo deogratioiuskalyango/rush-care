@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Domain rules only: pure PHP, no Botble, Laravel or database. Feature tests need the full app. -->
+<phpunit bootstrap="vendor/autoload.php" colors="true" cacheDirectory=".phpunit.cache">
+    <testsuites>
+        <testsuite name="Domain">
+            <directory>platform/plugins/rush-care/tests/Unit</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>
